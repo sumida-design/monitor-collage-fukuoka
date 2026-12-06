@@ -8,7 +8,7 @@ const ZOOM_MAX = 5;
 
 // ===== 状態 =====
 // cells[i] = { img, zoom, cx, cy }  cx,cy = 表示範囲の中心（画像ピクセル座標）
-const state = { cells: [null, null, null, null], gap: 16, blurOn: false, blurSize: 1.2 };
+const state = { cells: [null, null, null, null], gap: 0, blurOn: false, blurSize: 1.2 };
 let targetCell = null;
 let curBg = BG_PREVIEW;
 
@@ -395,7 +395,6 @@ $('mDone').onclick = () => {
 };
 
 // ===== イベント =====
-$('gap').oninput = (e) => { state.gap = +e.target.value; $('gapOut').textContent = state.gap + 'px'; draw(); };
 
 $('blurOn').onchange = (e) => {
   state.blurOn = e.target.checked;
@@ -457,6 +456,5 @@ $('save').onclick = () => {
   }, 'image/png');
 };
 
-$('gapOut').textContent = state.gap + 'px';
 $('blurSizeOut').textContent = '120%';
 draw();
